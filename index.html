@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChargeNest | EV Charging</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f8f6;color:#17352b}
+header{background:#103e30;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{padding:65px 8%;background:#e1f3e9;text-align:center}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{font-size:17px;line-height:1.6;margin-bottom:25px}
+.search{display:flex;max-width:520px;margin:auto;gap:8px}
+input{padding:14px;border:1px solid #bbb;border-radius:8px;flex:1;min-width:0;font-size:15px}
+button{background:#16834f;color:white;border:0;border-radius:8px;padding:14px 20px;cursor:pointer;font-weight:bold}
+button:hover{background:#0d6039}
+section{padding:40px 7%}
+h2{margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
+.card h3{margin:12px 0}
+.card p{color:#52665b;line-height:1.7;font-size:14px}
+.status{color:#16834f;font-weight:bold}
+.card button{margin-top:15px;width:100%}
+.info{background:#103e30;color:white;text-align:center;padding:35px 8%;line-height:1.8}
+footer{text-align:center;padding:22px;color:#52665b;font-size:13px}
+@media(max-width:500px){.hero h1{font-size:29px}nav a{margin-left:8px;font-size:12px}.search{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⚡ ChargeNest</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#stations">Stations</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Power Your Journey.</h1>
+<p>Find convenient electric vehicle charging stations and make your next journey easier with ChargeNest.</p>
+<div class="search">
+<input id="location" placeholder="Enter a city or location">
+<button onclick="searchStations()">Find Stations</button>
+</div>
+</div>
+
+<section id="stations">
+<h2>Available Charging Stations</h2>
+<p style="margin-bottom:20px;color:#52665b">Explore our sample charging station listings.</p>
+<div class="cards" id="stationList">
+
+<div class="card">
+<div style="font-size:30px">⚡</div>
+<h3>Green Energy Hub</h3>
+<p>Location: Warri, Delta State</p>
+<p>Charging: Fast charging</p>
+<p class="status">● Demo station available</p>
+<button onclick="showDetails('Green Energy Hub')">View Details</button>
+</div>
+
+<div class="card">
+<div style="font-size:30px">🔋</div>
+<h3>EcoCharge Point</h3>
+<p>Location: Asaba, Delta State</p>
+<p>Charging: Standard charging</p>
+<p class="status">● Demo station available</p>
+<button onclick="showDetails('EcoCharge Point')">View Details</button>
+</div>
+
+<div class="card">
+<div style="font-size:30px">🚗</div>
+<h3>PowerDrive Station</h3>
+<p>Location: Benin City, Edo State</p>
+<p>Charging: Fast charging</p>
+<p class="status">● Demo station available</p>
+<button onclick="showDetails('PowerDrive Station')">View Details</button>
+</div>
+
+</div>
+<p id="message" style="margin-top:20px"></p>
+</section>
+
+<div class="info" id="about">
+<h2>About ChargeNest</h2>
+<p>ChargeNest is a proposed platform designed to help electric vehicle owners locate charging stations more conveniently. Our goal is to make electric vehicle charging easier, accessible and reliable.</p>
+</div>
+
+<footer>
+© 2026 ChargeNest. All rights reserved.
+<p>Making electric vehicle charging easier.</p>
+</footer>
+
+<script>
+function showDetails(name){
+alert(name + ": This is a sample charging station listing. Contact and live availability features are not yet connected.");
+}
+
+function searchStations(){
+let query=document.getElementById("location").value.toLowerCase().trim();
+let cards=document.querySelectorAll(".card");
+let count=0;
+
+cards.forEach(card=>{
+let match=card.innerText.toLowerCase().includes(query);
+card.style.display=match?"block":"none";
+if(match)count++;
+});
+
+document.getElementById("message").innerText=
+query===""?"Showing all sample stations.":
+count>0?count+" matching sample station(s) found.":
+"No matching sample stations found. Try another location.";
+}
+</script>
+
+</body>
+</html>
