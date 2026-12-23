@@ -99,7 +99,11 @@ footer{text-align:center;padding:22px;color:#52665b;font-size:13px}
 
 <script>
 function showDetails(name){
-alert(name + ": This is a sample charging station listing. Contact and live availability features are not yet connected.");
+alert(name + ":;<p>Charging station information</p>" +
+"<p>Service: Electric vehicle charging</p>" +
+"<p>Status: Demo information</p>" +
+"<p>Thank you for choosing ChargeNest!</p>";
+}
 }
 
 function searchStations(){
@@ -109,9 +113,9 @@ let count=0;
 
 cards.forEach(card=>{
 let match=card.innerText.toLowerCase().includes(query);
-card.style.display=match?"block":"none";
+card.style.diy=match?"block":"none";
 if(match)count++;
-});
+})
 
 document.getElementById("message").innerText=
 query===""?"Showing all sample stations.":
